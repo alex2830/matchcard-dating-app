@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MatchCard — Dating Discovery Card · Live Demo</title>
+<meta name="description" content="Live demo of MatchCard: a dating-app discovery card with pass/like decisions, a match moment, truthful counter and history. Fictional sample profiles; a deliberately unbranded concept component.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="components/matchcard.css">
+<style>
+body{margin:0;font-family:"Roboto",system-ui,sans-serif;background:#faf6fb;color:#4c4353}
+.wrap{max-width:1060px;margin:0 auto;padding:30px 20px 60px}
+h1{color:#2b2130;font-size:1.5rem;margin:0 0 4px}
+.sub{color:#8a7f92;margin:0 0 22px;max-width:760px}
+.sample{display:inline-block;background:#fdf3e0;color:#b7791f;font-size:.75rem;font-weight:600;border-radius:999px;padding:3px 11px;margin-left:8px;vertical-align:middle}
+.stage{display:grid;grid-template-columns:1fr 380px;gap:18px;align-items:start}
+@media(max-width:860px){.stage{grid-template-columns:1fr}}
+.context{background:#fff;border:1px solid #e9e2ee;border-radius:12px;padding:20px 22px;box-shadow:0 1px 2px rgba(43,33,48,.06),0 4px 14px rgba(43,33,48,.07)}
+.context h2{color:#2b2130;font-size:1.05rem;margin:0 0 8px}
+.context p{margin:0 0 10px;font-size:.94rem}
+.context ul{margin:0;padding-left:18px;font-size:.94rem}
+footer{color:#8a7f92;font-size:.85rem;margin-top:26px}
+footer .credits{margin-top:8px;line-height:1.7}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>MatchCard — Dating Discovery Card <span class="sample">Sample profiles — concept component</span></h1>
+  <p class="sub">The discovery card of a dating app I designed, extracted as a standalone component and deliberately unbranded: no photos, no real people — initials on gradients and fictional profiles, because the pattern is the layout and the state. Try it: pass or like through the deck. One of them liked you back.</p>
+
+  <div class="stage">
+    <div class="context">
+      <h2>Why one card, two buttons</h2>
+      <p>Discovery is a decision made in about a second, so the card carries exactly what that second needs — who, how near, one honest line, shared interests — and nothing it doesn't:</p>
+      <ul>
+        <li><b>Pass and Like are equals</b> — same size, same reach. A pass that is hard to tap manufactures likes nobody meant.</li>
+        <li><b>A match pauses the deck</b> — liking someone who liked you back stops the stack on the moment, with a first line ready to send. Browsing resumes only when you say so.</li>
+        <li><b>The counter and history never lie</b> — "2 of 5" and the decision history derive from the same state that renders the card.</li>
+        <li><b>The deck ends honestly</b> — when everyone nearby has been seen, it says so, and offers a restart instead of recycling profiles.</li>
+      </ul>
+      <p style="margin-top:12px">Avatars are <b>initials on a gradient</b> by design in this demo: the component's job is the decision flow, not a face.</p>
+    </div>
+
+    <div class="matchcard" id="deck">
+      <div class="matchcard__head"><h3>Discover</h3><span class="matchcard__count" data-count></span></div>
+      <p class="matchcard__note">Sample profiles — concept component</p>
+      <div class="matchcard__stage" data-stage></div>
+      <div class="matchcard__history" data-history></div>
+    </div>
+  </div>
+
+  <footer>MatchCard — a dating-app discovery card by Alex Burdier. A deliberately unbranded concept component; every profile on this page is fictional sample data.
+    <div class="credits">Designed with: Figma<br>Built with: HTML5 · CSS3 · JavaScript · React (JSX sketch)<br>Live demo: GitHub Pages</div>
+  </footer>
+</div>
+<script src="components/matchcard.js"></script>
+<script>
+MatchCard.MatchCard(document.getElementById('deck'), [
+  {name:'Maya', age:29, distance:'2 mi', bio:'Trail runner, sourdough enthusiast, firm believer that dogs make every hike better.', interests:['Hiking','Baking','Photography'], from:'#f6a45c', to:'#e8437c'},
+  {name:'Jordan', age:31, distance:'4 mi', bio:'Product designer who sketches strangers in coffee shops — ask nicely and you get the sketch.', interests:['Design','Jazz','Espresso'], from:'#8e44ad', to:'#e8437c', match:true, opener:'Hi Jordan — fellow coffee-shop person here. What is your go-to order?'},
+  {name:'Sam', age:27, distance:'1 mi', bio:'Weekend ceramicist. Will happily trade handmade mugs for houseplants.', interests:['Pottery','Plants','Vinyl'], from:'#1e9e62', to:'#1d6fb8'},
+  {name:'Riley', age:30, distance:'6 mi', bio:'Teacher, trivia-night regular, aspiring marathoner with three finish lines to go.', interests:['Books','Trivia','Running'], from:'#1d6fb8', to:'#8e44ad'},
+  {name:'Casey', age:28, distance:'3 mi', bio:'Sous-chef off duty. Judges every restaurant by its bread, and is rarely wrong.', interests:['Cooking','Travel','Film'], from:'#e8437c', to:'#f6a45c'},
+]);
+</script>
+</body>
+</html>
