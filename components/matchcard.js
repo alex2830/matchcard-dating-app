@@ -20,6 +20,7 @@
       <div class="mc-card ${cls || ""}">
         <div class="mc-card__art" style="background:linear-gradient(135deg,${p.from},${p.to})">
           <div class="mc-card__initials">${initials(p.name)}</div>
+          ${p.photo ? `<img class="mc-card__photo" src="${p.photo}" alt="Portrait of ${p.name} — AI-generated portrait of a fictional person" loading="lazy" onerror="this.remove()">` : ""}
         </div>
         <div class="mc-card__body">
           <p class="mc-card__name">${p.name}, <span>${p.age}</span></p>

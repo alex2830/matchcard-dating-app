@@ -2,7 +2,7 @@
 
 One profile, two honest decisions, and a match that pauses the deck.
 
-MatchCard extracts the discovery card of a dating app I designed into a standalone component — deliberately **unbranded**: the app it comes from is not named, every profile is fictional, and the avatars are initials on gradients rather than photos, because what is being shown is the decision flow, not a face. All demo data is **sample data**.
+MatchCard extracts the discovery card of a dating app I designed into a standalone component — deliberately **unbranded**: the app it comes from is not named, and every profile is fictional. The portraits are **AI-generated images of fictional people** (in `assets/`), created for this demo; initials on the profile's gradient remain as the fallback if a portrait fails to load. All demo data is **sample data**.
 
 **Live demo:** https://alex2830.github.io/matchcard/
 

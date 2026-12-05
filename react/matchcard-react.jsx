@@ -11,6 +11,7 @@ function Card({ p, peek }) {
     <div className={`mc-card${peek ? " mc-peek" : ""}`}>
       <div className="mc-card__art" style={{ background: `linear-gradient(135deg,${p.from},${p.to})` }}>
         <div className="mc-card__initials">{initials(p.name)}</div>
+        {p.photo ? <img className="mc-card__photo" src={p.photo} alt={`Portrait of ${p.name} — AI-generated portrait of a fictional person`} loading="lazy" /> : null}
       </div>
       <div className="mc-card__body">
         <p className="mc-card__name">{p.name}, <span>{p.age}</span></p>
